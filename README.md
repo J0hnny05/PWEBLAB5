@@ -349,3 +349,226 @@ Example Domain
 ...
 ```
 *Notice: Automatically added "https://" prefix*
+
+---
+
+#### Example 16: Test 404 Error
+
+```powershell
+.\go2web -u https://httpbin.org/status/404
+```
+
+**Output:**
+```
+Fetching: https://httpbin.org/status/404
+Status: 404 NOT FOUND
+```
+*Notice: Shows HTTP error status codes correctly*
+
+---
+
+#### Example 17: Fetch JSON Comments
+
+```powershell
+.\go2web -u https://jsonplaceholder.typicode.com/comments/1
+```
+
+**Output:**
+```
+Fetching: https://jsonplaceholder.typicode.com/comments/1
+Status: 200 OK
+
+{
+  "postId": 1,
+  "id": 1,
+  "name": "id labore ex et quam laborum",
+  "email": "Eliseo@gardner.biz",
+  "body": "laudantium enim quasi est quidem magnam voluptate..."
+}
+```
+
+---
+
+#### Example 18: Fetch with Query Parameters
+
+```powershell
+.\go2web -u "https://jsonplaceholder.typicode.com/posts?userId=1"
+```
+
+**Output:**
+```
+Fetching: https://jsonplaceholder.typicode.com/posts?userId=1
+Status: 200 OK
+
+[
+  {
+    "userId": 1,
+    "id": 1,
+    "title": "sunt aut facere...",
+    "body": "quia et suscipit..."
+  },
+  ...
+]
+```
+*Notice: Query parameters are handled correctly*
+
+---
+
+#### Example 19: HTTP Methods Endpoint
+
+```powershell
+.\go2web -u https://httpbin.org/get
+```
+
+**Output:**
+```
+Fetching: https://httpbin.org/get
+Status: 200 OK
+
+{
+  "args": {},
+  "headers": {
+    "Accept": "*/*",
+    "Host": "httpbin.org",
+    "User-Agent": "go2web/1.0"
+  },
+  "origin": "xxx.xxx.xxx.xxx",
+  "url": "https://httpbin.org/get"
+}
+```
+*Notice: Shows request headers that were sent*
+
+---
+
+#### Example 20: Test Response Headers
+
+```powershell
+.\go2web -u https://httpbin.org/response-headers?Custom-Header=test
+```
+
+**Output:**
+```
+Fetching: https://httpbin.org/response-headers?Custom-Header=test
+Status: 200 OK
+
+{
+  "Content-Length": "...",
+  "Content-Type": "application/json",
+  "Custom-Header": "test"
+}
+```
+
+---
+
+#### Example 21: Different Search Query
+
+```powershell
+.\go2web -s "C# programming tutorial"
+```
+
+**Output:**
+```
+Searching for: C# programming tutorial
+
+Found 5 results:
+
+[1] C# Tutorial - W3Schools
+    https://www.w3schools.com/cs/
+    ...
+
+[2] C# documentation - Microsoft Learn
+    https://learn.microsoft.com/en-us/dotnet/csharp/
+    ...
+
+Enter a number (1-5) to open a result, or press Enter to exit:
+```
+
+---
+
+#### Example 22: Absolute Redirect URL
+
+```powershell
+.\go2web -u http://httpbin.org/absolute-redirect/2
+```
+
+**Output:**
+```
+Fetching: http://httpbin.org/absolute-redirect/2
+Status: 200 OK
+
+{
+  "args": {},
+  "url": "http://httpbin.org/get"
+}
+```
+*Notice: Successfully followed absolute redirect URLs*
+
+---
+
+#### Example 23: Relative Redirect URL
+
+```powershell
+.\go2web -u http://httpbin.org/relative-redirect/2
+```
+
+**Output:**
+```
+Fetching: http://httpbin.org/relative-redirect/2
+Status: 200 OK
+
+{
+  "args": {},
+  "url": "http://httpbin.org/get"
+}
+```
+*Notice: Successfully resolved and followed relative redirect URLs*
+
+---
+
+#### Example 24: Large JSON Response
+
+```powershell
+.\go2web -u https://jsonplaceholder.typicode.com/photos
+```
+
+**Output:**
+```
+Fetching: https://jsonplaceholder.typicode.com/photos
+Status: 200 OK
+
+[
+  {
+    "albumId": 1,
+    "id": 1,
+    "title": "accusamus beatae ad facilis...",
+    "url": "https://via.placeholder.com/600/92c952",
+    "thumbnailUrl": "https://via.placeholder.com/150/92c952"
+  },
+  ...
+]
+
+... (truncated, 45000 more characters)
+```
+*Notice: Large responses are automatically truncated for readability*
+
+---
+
+#### Example 25: Cache Expiration Test
+
+```powershell
+# Fetch once
+.\go2web -u https://httpbin.org/cache/3600
+
+# Fetch again immediately (cached for 1 hour)
+.\go2web -u https://httpbin.org/cache/3600
+```
+
+**Output (2nd request):**
+```
+Fetching: https://httpbin.org/cache/3600
+[Retrieved from cache]
+Status: 200 OK
+...
+```
+*Notice: Cache respects Cache-Control: max-age=3600 header*
+
